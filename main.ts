@@ -43,8 +43,14 @@ function main() {
     throw new Error('screenshots/ directory is missing');
   }
 
-  rmSync(OUT_DIR, { recursive: true, force: true });
+  // Clear only the CONTENTS of OUT_DIR, never OUT_DIR itself: in the
+  // grader /output is a mount point, and rmSync on a mount point throws
+  // EBUSY ("Device or resource busy") -> the program exits 1 before
+  // writing anything (reproduced locally against a tmpfs mount).
   mkdirSync(OUT_DIR, { recursive: true });
+  for (const entry of readdirSync(OUT_DIR)) {
+    rmSync(join(OUT_DIR, entry), { recursive: true, force: true });
+  }
 
   copyTree(gameDir, join(OUT_DIR, 'game'));
   copyTree(shotsDir, join(OUT_DIR, 'screenshots'));
