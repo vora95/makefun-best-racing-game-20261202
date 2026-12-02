@@ -115,11 +115,11 @@ export function drawMinimap(ctx, race, track) {
 }
 
 // Countdown lights: 3 red lamps, then GO. Drawn centre-screen.
-export function drawCountdown(ctx, race) {
+// `cy` moves the whole block (the title screen puts it low so it never
+// covers the tagline or the controls).
+export function drawCountdown(ctx, race, cy = 210) {
   const W = CONFIG.canvasWidth;
-  const H = CONFIG.canvasHeight;
   const cx = W / 2;
-  const cy = 210;
   for (let i = 0; i < 3; i++) {
     const lit = race.countStep > i;
     ctx.beginPath();
@@ -149,7 +149,7 @@ export function drawGoFlash(ctx, race) {
 export function drawTitle(ctx, race) {
   const W = CONFIG.canvasWidth;
   const H = CONFIG.canvasHeight;
-  ctx.fillStyle = 'rgba(10, 10, 14, 0.62)';
+  ctx.fillStyle = 'rgba(10, 10, 14, 0.5)';
   ctx.fillRect(0, 0, W, H);
 
   text(ctx, 'RUSTLINE RALLY', W / 2, 150, '900 76px system-ui, sans-serif', '#f5f1e8', 'center');

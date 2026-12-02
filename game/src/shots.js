@@ -86,13 +86,13 @@ export function applyShot(game, name, seed) {
     player.driftTime = 1.1;
     player.score = 50;
     // Amber just ahead on the racing line, Magenta a little behind.
-    const ahead = pointOnTrack(track, hairpin, 46, -10);
+    const ahead = pointOnTrack(track, hairpin, 22, -10);
     rivals[0].x = ahead.x;
     rivals[0].y = ahead.y;
     rivals[0].angle = ahead.angle;
     rivals[0].velAngle = ahead.angle;
     rivals[0].speed = 330;
-    rivals[0].trackIndex = (hairpin + 46) % track.count;
+    rivals[0].trackIndex = (hairpin + 22) % track.count;
     rivals[0].lastTrackIndex = rivals[0].trackIndex;
     rivals[0].lap = 2;
     const behind = pointOnTrack(track, hairpin, -70, 22);
@@ -110,7 +110,7 @@ export function applyShot(game, name, seed) {
     game.race.lapMessageTime = 0;
     game.race.cars = [player, ...rivals];
     game.particles.length = 0;
-    seedDriftTrail(game, player, 14);
+    seedDriftTrail(game, player, 22);
     game.particles.push({ kind: 'float', x: player.x, y: player.y - 60, text: '+50 CLEAN DRIFT', life: 0.9, size: 0 });
     game.camera.x = player.x;
     game.camera.y = player.y;

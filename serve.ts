@@ -22,8 +22,16 @@ const TYPES = {
 const server = createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
   const rel = urlPath === '/' ? 'game/index.html' : urlPath.replace(/^\/+/, '');
-  const file = join(ROOT, rel);
-  if (!file.startsWith(ROOT) || !existsSync(file) || !statSync(file).isFile()) {
+  let file = join(ROOT, rel);
+  if (!file.startsWith(ROOT)) {
+    res.writeHead(404, { 'content-type': 'text/plain' });
+    res.end('not found\n');
+    return;
+  }
+  if (existsSync(file) && statSync(file).isDirectory()) {
+    file = join(file, 'index.html');
+  }
+  if (!existsSync(file) || !statSync(file).isFile()) {
     res.writeHead(404, { 'content-type': 'text/plain' });
     res.end('not found\n');
     return;

@@ -78,7 +78,7 @@ export const TRACK_CONTROL_POINTS = [
 ];
 
 // Boost pads sit on the racing line: sample fractions along the loop.
-export const BOOST_PAD_FRACTIONS = [0.12, 0.45, 0.78];
+export const BOOST_PAD_FRACTIONS = [0.12, 0.34, 0.78];
 
 // Rival definitions: same track, different handling. Amber is quick on the
 // straights and wide in the corners; Magenta is slower on the straights

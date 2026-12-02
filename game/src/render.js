@@ -225,7 +225,7 @@ export function drawParticles(ctx, particles) {
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.angle);
-      ctx.fillRect(-8, -2, 16, 4);
+      ctx.fillRect(-11, -3, 22, 6);
       ctx.restore();
     } else if (p.kind === 'dust') {
       ctx.beginPath();

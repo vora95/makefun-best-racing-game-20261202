@@ -232,7 +232,7 @@ function render() {
   drawHud(ctx, race, player, track);
   if (race.phase === 'title') {
     drawTitle(ctx, race);
-    drawCountdown(ctx, race);
+    drawCountdown(ctx, race, 545);
   } else if (race.phase === 'countdown') {
     drawCountdown(ctx, race);
   } else if (race.phase === 'paused') {
